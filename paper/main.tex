@@ -1,0 +1,215 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\B}{\Sigma_0}\newcommand{\QE}{Q_E}\newcommand{\sg}{\sigma}\newcommand{\sd}{\mathbin{\triangle}}\newcommand{\sm}{\setminus}
+\newcommand{\HG}{\textup{(G)}}\newcommand{\HE}{\textup{(E)}}\DeclareMathOperator{\ar}{area}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}A violated holographic entropy inequality needs six kinds of regions\\around one causally connected group of surfaces}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{\small Preprint, version 1.0, 25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In static holographic states the entropies of boundary regions obey strong subadditivity, monogamy of mutual information and many further linear inequalities. In time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani, Takayanagi). The first two laws still hold there, but some of the further inequalities fail in four and more bulk dimensions, as two earlier preprints of ours show. We ask where a failure can sit. Take the extremal surfaces on the larger side of an inequality, and put two of their connected components into the same \emph{cluster} if they meet or if a causal curve in the bulk joins them, directly or through a chain of other components. We show, under stated hypotheses, that for every inequality with a contraction proof the difference of the two sides is at least a sum of local differences, one for each cluster, and that a local difference is not negative if its cluster divides the boundary into at most five kinds of regions. So a violation needs a causally connected group of surfaces with at least six kinds of regions around it. The violation in our first preprint, in four bulk dimensions, has exactly six. For the cyclic five-party inequality, which is open in four and more bulk dimensions, we show more: it can fail only through a cluster that contains parts of all five surfaces and has at least six kinds of regions around it. An example shows that such a count of surfaces does not follow in the same way for other inequalities. The proofs use strong subadditivity, monogamy and purity of the entropies, and elementary geometry of surfaces without causal contact. The cyclic inequality itself is not decided. This is a preprint and has not been peer reviewed.
+\end{abstract}
+
+\section{The question, and what was known}\label{known}
+In a static holographic state the entropy $S(X)$ of a boundary region $X$ is, to leading order in Newton's constant, the area of a minimal surface \cite{RT}. We use units with $4G_N=1$. These entropies obey strong subadditivity (SSA) \cite{HT}, monogamy of mutual information (MMI) \cite{HHM} and infinitely many further linear inequalities \cite{BNOSSW}. In a time-dependent configuration the area is that of an extremal surface (HRT) \cite{HRT}. Which inequalities remain true?
+
+\textbf{What was known.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item SSA and MMI hold for HRT entropies in every dimension (Wall \cite[Theorems 18 and 19]{W}, under assumptions on energy, genericity and stability). Bousso and Kaya \cite{BK} proved MMI for generalized entanglement wedges in arbitrary spacetimes, with a separate slice for each region. They note that for HRT entropies the further inequalities are not established. Rota and Weinberg \cite{RW} showed that the maximin argument alone gives no further inequality for five parties.
+\item In bulk dimension $D=3$ all inequalities with a contraction proof hold for simply connected bulks (Czech and Dong \cite{CD}) and for wormholes with two boundaries and genus zero (Grado-White, Grimaldi, Headrick and Hubeny \cite{GGHH1}). In every dimension they hold if certain time-sheets have a ``cooperating'' property, because the entropies are then minimum cuts of a graph \cite{GGHH2}; this property can fail. They also hold at leading order for large regions at late times in spacetimes with collapsing black branes (Bao and Mezei \cite{BM}), and they survive small perturbations of a moment of time symmetry, under regularity hypotheses (Mishra and Senthilkumar \cite[Theorems A and L]{MS}). The review of Grimaldi and Headrick \cite{GH} lists the general question as open.
+\item For $D=4$ a preprint of ours \cite{C1} shows that a reduced five-party inequality fails in the vacuum, for thin lenses along an edge that are displaced in two null directions. A second one \cite{C2} shows that infinitely many other inequalities fail for such lenses, in every $D\ge4$, and that others are obeyed at small displacement. The nearest earlier work is that of Bao and Ferko \cite{BF}. For the cyclic five-party inequality the lenses of \cite{C2} give no violation at small displacement, and it is proved for some symmetric arrangements \cite{C2,C3}. For general HRT entropies in $D\ge4$ it is open.
+\item To split an HRT surface into its connected components, and to compute with them as formal sums, is an idea of Hubeny, Rangamani and Rota \cite[eq.~(3.3)]{HRR1}, \cite[eq.~(2.14)]{HRR2}. For entropies whose parties fall into uncorrelated groups, Hubeny and Rota \cite[Theorem 9]{HR} reduce the search for a graph model to the single groups. The groups below consist of surfaces, not of parties, and no correlation has to vanish.
+\end{itemize}
+
+\textbf{What is shown here.} We sort the components by causal contact, and prove that inequalities split accordingly (Theorem~\ref{L}). We have not found this in the literature; Section~\ref{search} says where we searched. An objection comes first: \emph{the proof is short and uses known laws only.} This is so. It gives no new law. It says where the known laws stop being enough, and it reduces the search for violations to configurations of one kind.
+
+\textbf{Why it is true.} Two extremal surfaces without causal contact lie on one common slice and do not cross. Then the static argument, cutting and gluing on one slice, works between them. The only trouble comes from surfaces that are timelike to each other, and such trouble stays inside a cluster. Around a cluster one sees an inequality of the same type for fewer regions. With four regions and a purifier all static inequalities follow from SSA and MMI, which hold for HRT entropies under the assumptions named below. With five regions and a purifier this is no longer so, and the violation of \cite{C1} starts exactly there.
+
+\section{Setting and hypotheses}\label{setting}
+\emph{Regions.} $\B$ is a slice of the conformal boundary with all its components, so that the state on $\B$ is pure. (With a horizon and one boundary, the second boundary belongs to the purifier.) The parties $A_1,\dots,A_N$ are disjoint regions of $\B$, and $O$ is the rest, the purifier. It is not empty; if the parties fill $\B$, one of them is called the purifier, and purity is used to rewrite \eqref{Q}. We consider an inequality
+\begin{equation}\label{Q}Q:=\sum_{l=1}^La_l\,S(X_l)-\sum_{r=1}^Rb_r\,S(Y_r)\ \ge0,\qquad a_l,b_r>0,\end{equation}
+where $X_l$ and $Y_r$ are unions of parties. The $X_l$ form the \emph{larger side}. For a point $p$ of $\B$ let $w(p)\in\{0,1\}^L$ be the vector with $w_l(p)=1$ if $p\in X_l$, and $y(p)\in\{0,1\}^R$ the vector with $y_r(p)=1$ if $p\in Y_r$. Both are $0$ on $O$. A \emph{contraction map} for $Q$ is a map $f:\{0,1\}^L\to\{0,1\}^R$ with
+\begin{equation}\label{contr}f(w(p))=y(p)\ \text{ for all }p,\qquad \sum_rb_r|f_r(w)-f_r(w')|\le\sum_la_l|w_l-w'_l|\ \text{ for all }w,w'.\end{equation}
+If it exists, \eqref{Q} holds for static states and for minimum cuts of graphs \cite[Theorem 8]{BNOSSW}; see \cite{BFN} on the completeness of this method. The second condition has to be checked only for $w,w'$ that differ in one entry.
+
+\emph{Surfaces.} $M_l$ is an HRT surface of $X_l$. If there are several, one choice is fixed, and equal regions get the same surface. We assume that the $M_l$ have finitely many connected components, and:
+
+\HG\ \emph{Geometry.} Each $M_l$ lies on a spacelike bulk Cauchy slice with boundary $\B$, and no causal curve joins two points of $\B$ through the bulk. Every component $\gamma$ of an $M_l$ divides every bulk Cauchy slice through $\gamma$ with boundary $\B$ into exactly two connected parts. The domains of dependence of the two parts do not depend on the slice; we call them the two \emph{sides} of $\gamma$. If no point of $\gamma$ coincides with a point of another component $\gamma'$ or is causally related to one, then some Cauchy slice with boundary $\B$ contains both.
+
+\HE\ \emph{Entropies.} Let $\mathcal X$ be the finite family of regions that arise by unions, intersections and complements from the regions $X_l^K$ defined below. For $X\in\mathcal X$ the entropy $S(X)$ is the least area of an extremal surface homologous to $X$; it is zero if $X$ is empty, and $S(X)=S(\B\sm X)$. SSA and MMI hold for regions in $\mathcal X$. All areas are taken with one cutoff near the boundary, and inequalities between them are meant up to terms that vanish when the cutoff is removed; ``$Q\ge0$'' means $\liminf Q\ge0$.
+
+\emph{Comments.} (a) \HG\ holds in the usual pictures: if the slices are balls, a connected surface that is closed in the ball or ends on its boundary divides it into two parts. It fails for components that do not separate, for example in some wormholes; these are not covered. Closed components, such as horizons, are allowed if they separate. (b) \HE\ is where the physics enters. Wall's theorems \cite{W} give SSA and MMI under the null curvature condition, a condition of global hyperbolicity, a generic condition and the assumption that stable maximin surfaces exist; for one fixed boundary slice see \cite{MWW}. The vacuum does not satisfy the generic condition. Wall remarks that for most questions this condition can be dropped by continuity \cite[Section 2]{W}; we do not prove this, so there \HE\ is an assumption. When regions touch each other, the slice $\B$ should be smooth and spacelike also at the points where they meet, so that errors near the cutoff vanish. These conditions are used only through \HE. (c) SSA implies subadditivity, and with purity
+\begin{equation}\label{diff}S(X\sm Y)+S(Y\sm X)\le S(X)+S(Y),\qquad S(X\sd Y)\le S(X)+S(Y),\end{equation}
+where $X\sd Y=(X\sm Y)\cup(Y\sm X)$. The first inequality is SSA for $X$ and the complement of $Y$; the second follows by subadditivity.
+
+\section{Clusters}\label{clusters}
+\textbf{Definition.} Two components of the surfaces $M_1,\dots,M_L$ are \emph{related} if they have a common point in the bulk or if a causal curve in the bulk joins them. A \emph{cluster} is a class of the equivalence relation generated by this. A common edge at infinity is not a relation: two nested surfaces that end on the same curve can be unrelated.
+
+Let $\gamma$ be a component and $K$ a cluster with $\gamma\notin K$. Points on different sides of $\gamma$ are not causally related. So two related components, both unrelated to $\gamma$, lie on the same side of $\gamma$, and hence \emph{all of $K$ lies on one side of $\gamma$.}
+
+Fix a point $o\in O$. For a component $\gamma$ and a point $p\in\B$ not on its edge put $\sg_\gamma(p)=1$ if $\gamma$ separates $p$ from $o$, and $\sg_\gamma(p)=0$ otherwise. In the same way $\sg_\gamma(K)\in\{0,1\}$ is defined for a cluster $K\not\ni\gamma$. Let $M_l^K$ be the union of the components of $M_l$ that belong to $K$, and
+\begin{equation}\label{wK}w_l^K(p)=\sum_{\gamma\subset M_l^K}\sg_\gamma(p)\bmod2,\qquad w^K_l(K')=\sum_{\gamma\subset M_l^K}\sg_\gamma(K')\bmod2\quad(K'\ne K),\end{equation}
+\begin{equation}\label{state}s^K=\sum_{K'\ne K}w^{K'}(K)\bmod2,\qquad v^K(p)=s^K+w^K(p)\bmod2\ \in\{0,1\}^L.\end{equation}
+Crossing a component of $M_l$ changes whether one is in the homology region of $X_l$. So $w_l(p)=\sum_Kw_l^K(p)$ mod 2, and $v^K(p)$ tells on which side of each $M_l$ one is \emph{next to the cluster $K$, on the side of $p$}. We call $v^K(p)$ the \emph{state} of $p$ around $K$. The \textbf{kinds of regions around $K$} are the different vectors $v^K(p)$, where $p$ runs through the points of $\B$ that are not on an edge. The purifier is included in this count. A party that consists of several pieces can belong to several kinds. Figure~\ref{fig} shows an example.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=0.88,font=\footnotesize]
+\begin{scope}
+\draw (0,0) circle (2.1);
+\draw[thick,blue!70!black] (110:2.1) .. controls (110:0.9) and (220:0.9) .. (220:2.1);
+\draw[thick,red!70!black,densely dashed] (140:2.1) .. controls (140:0.9) and (250:0.9) .. (250:2.1);
+\draw[thick] (65:2.1) .. controls (65:1.1) and (-55:1.1) .. (-55:2.1);
+\node[blue!70!black] at (108:2.4) {$M_1$};\node[red!70!black] at (252:2.42) {$M_2$};\node at (63:2.4) {$M_3$};
+\fill (180:2.1) circle (1.6pt) node[left] {$p$};\fill (5:2.1) circle (1.6pt) node[right] {$o$};
+\node at (180:1.55) {$111$};\node at (126:1.78) {$101$};\node at (235:1.78) {$011$};\node at (0.05,0) {$001$};\node at (5:1.6) {$000$};
+\node at (0,-3.0) {(a) the bulk, seen along the time direction};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\node[draw,circle,inner sep=3pt] (a) at (-1.1,0) {$K$};\node[draw,circle,inner sep=2pt] (b) at (1.5,0) {$K'$};
+\draw (a)--(b) node[midway,above] {$001$};
+\draw (a)--(-2.7,0) node[left] {$p:\ 111$};\draw (a)--(-1.9,1.3) node[above] {$101$};\draw (a)--(-1.9,-1.3) node[below] {$011$};\draw (a)--(-0.5,1.5) node[above] {$001$};
+\draw (b)--(3.0,0) node[right] {$o:\ 000$};
+\node at (0.2,-3.0) {(b) the order of the clusters};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) $M_1$ and $M_2$ pass each other at different times; they are related and form the cluster $K$. $M_3$ is a cluster $K'$ of its own. The numbers at the boundary are the vectors $w=(w_1,w_2,w_3)$; $001$ belongs to the boundary pieces between the edges of $K$ and $M_3$. (b) From $o$ to $p$ one first passes $K'$ and then $K$. The state behind $K'$ is the state in front of $K$. Around $K$ there are four kinds of regions, around $K'$ two.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{tree} Let $K\ne K'$ be clusters and $p\in\B$. Then $w^K(p)=w^K(K')$ or $w^{K'}(p)=w^{K'}(K)$. The same is true if $p$ is replaced by a third cluster.\end{lemma}
+\begin{proof} Suppose that the first equation fails. Then there is a component $\gamma\in K$ such that $p$ and $K'$ lie on different sides of $\gamma$. Let $\gamma'\in K'$. By \HG\ there is a slice that contains $\gamma$ and $\gamma'$, and they are disjoint. The part of the slice on $p$'s side of $\gamma$ is connected and does not meet $\gamma'$. So it lies on one side of $\gamma'$, and this is the side that contains $\gamma$, hence $K$. So $p$ and $K$ are on the same side of every $\gamma'\in K'$. For a third cluster $K''$ in place of $p$ use the domains of dependence of the parts: the side of $\gamma$ that contains $K''$ is contained in the side of $\gamma'$ that contains $\gamma$.\end{proof}
+\begin{lemma}\label{telescope} For every function $F$ on $\{0,1\}^L$ and every $p\in\B$
+\begin{equation}\label{tele}F(w(p))-F(0)=\sum_K\bigl[F(v^K(p))-F(v^K(o))\bigr].\end{equation}\end{lemma}
+\begin{proof} Clusters with $w^K(p)=0$ contribute nothing. Let $\mathcal K$ be the set of the others. For $K,K'\in\mathcal K$ Lemma~\ref{tree} for $p$ and for $o$, with $w^K(o)=0$, says
+\[\bigl(w^K(K')=w^K(p)\text{ or }w^{K'}(K)=w^{K'}(p)\bigr)\quad\text{and}\quad\bigl(w^K(K')=0\text{ or }w^{K'}(K)=0\bigr).\]
+As $w^K(p)$ and $w^{K'}(p)$ are not zero, exactly one of two cases occurs: $w^K(K')=w^K(p)$ and $w^{K'}(K)=0$, which we write $K<K'$; or the same with $K,K'$ exchanged. If $K<K'$ and $K'<K''$, then $w^{K'}(K)=0\ne w^{K'}(K'')$, so Lemma~\ref{tree} for $K',K$ and the third cluster $K''$ gives $w^{K}(K'')=w^{K}(K')=w^K(p)\ne0$, that is $K<K''$. So $\mathcal K$ is ordered, $K_1<\dots<K_m$. If $K\notin\mathcal K$, then $w^K(K_i)=0$ for every $i$: otherwise Lemma~\ref{tree} for $K,K_i$ with $p$ and with $o$ would give $w^{K_i}(p)=w^{K_i}(K)=0$. Therefore $v^{K_i}(o)=s^{K_i}=\sum_{j<i}w^{K_j}(p)$ and $v^{K_i}(p)=\sum_{j\le i}w^{K_j}(p)=v^{K_{i+1}}(o)$. The sum telescopes from $F(0)$ to $F\bigl(\sum_jw^{K_j}(p)\bigr)=F(w(p))$.\end{proof}
+
+For a cluster $K$ let
+\begin{equation}\label{local}X_l^K=\{p:w_l^K(p)=1\},\quad Y_r^K=\{p:f_r(v^K(p))\ne f_r(v^K(o))\},\quad Q_K=\sum_la_l\,S(X_l^K)-\sum_rb_r\,S(Y_r^K).\end{equation}
+These are ordinary regions of $\B$ with their own HRT entropies.
+
+\begin{theorem}[clusters]\label{L} Let $Q$ have a contraction map $f$, and assume \HG\ and \HE. Then
+\begin{equation}\label{main}Q\ \ge\ \sum_KQ_K .\end{equation}
+Each $Q_K\ge0$ is an inequality with a contraction map for the kinds of regions around $K$. If there are at most five kinds of regions around $K$, then $Q_K\ge0$ holds. So $Q<0$ is possible only if there is a cluster with at least six kinds of regions around it.\end{theorem}
+\begin{proof} All components of $M_l$ lie on one slice. The points of this slice that are separated from $o$ by an odd number of the components in $M_l^K$ form a region bounded by $M_l^K$ and $X_l^K$. So $M_l^K$ is an extremal surface homologous to $X_l^K$, and $S(X_l)=\sum_K\ar(M_l^K)\ge\sum_KS(X_l^K)$. By Lemma~\ref{telescope} with $F=f_r$, $f_r(0)=0$, the region $Y_r$ is the symmetric difference of the regions $Y_r^K$. So \eqref{diff} gives $S(Y_r)\le\sum_KS(Y_r^K)$. This proves \eqref{main}.
+
+Let $V$ be the set of the kinds of regions around $K$, and $R_v=\{p:v^K(p)=v\}$ for $v\in V$. The $R_v$ divide $\B$. Up to complements, $X_l^K$ is the union of the $R_v$ with $v_l=1$, and $Y_r^K$ is the union of the $R_v$ with $f_r(v)=1$. So $Q_K$ is a combination of entropies of unions of the $R_v$, one of which contains $o$ and serves as purifier. The map $v'\mapsto f(v'+v^K(o))+f(v^K(o))$ satisfies \eqref{contr} for it. Hence $Q_K\ge0$ for minimum cuts of all graphs whose terminals are labelled by $V$.
+
+Let $V$ have at most five elements, that is, four regions and a purifier. The cone of the entropies of such graphs is polyhedral \cite[Proposition 7]{BNOSSW}, and for four regions it is given by SSA and MMI, applied to unions of the regions and the purifier \cite[Sections 2.2 and 4.3]{BNOSSW}. So the linear function $Q_K$, being non-negative on the cone, is a sum of instances of SSA and MMI with non-negative coefficients (Farkas). By \HE\ these are non-negative for HRT entropies. With \eqref{main} the last statement follows.\end{proof}
+\begin{corollary}\label{six} In the setting of Theorem~\ref{L} let the edges of the parties divide $\B$ into exactly six connected pieces, five parties and the purifier. If $Q<0$, then there is one cluster $K$ such that any two of the six pieces lie on different sides of some component in $K$.\end{corollary}
+\begin{proof} $\sg_\gamma(p)$ changes only at the edge of $\gamma$, which is a part of the edges of the parties. So each piece belongs to one kind, and six kinds are possible only if the vectors of the six pieces are different.\end{proof}
+\begin{remark} The functions $f$ and $Q_K$ are not unique. Every contraction map gives its own local inequalities, and \eqref{main} holds for each of them. The values of $f$ on vectors that are not of the form $w(p)$ matter, because $v^K(p)$ need not be of this form if another cluster lies between $K$ and $p$.\end{remark}
+
+\section{The number six is attained}\label{sharp}
+In \cite{C1} five regions $A,B,C,D,E$ in the vacuum of AdS$_4$ are given for which
+\begin{equation}\label{QE}\begin{split}\QE={}&S(ABE)+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\&-S(ABDE)-S(ACDE)-S(BCE)-S(AE)-S(DE)\end{split}\end{equation}
+is negative. $E$ is close to a half-plane, and $A,B,C,D$ are thin lenses along its edge. The inequality $\QE\ge0$ has a contraction map \cite[Proposition 5]{C1}.
+\begin{proposition}\label{attained} In the violation of \cite[Theorem 2]{C1} there is exactly one cluster, and exactly six kinds of regions around it. So the number six in Theorem~\ref{L} cannot be replaced by seven.\end{proposition}
+\begin{proof} The five surfaces on the larger side are connected graphs over one half-plane $\mathbb H^2$ \cite[Theorem 2]{C1}. The point over $h\in\mathbb H^2$ is displaced by $U_X(h)$ and $V_X(h)$ in the two null directions, and these functions are continuous up to the boundary. At the boundary they are \cite[eq.~(7)]{C1}
+\[U_X=-\delta\bigl[(1-x_B)b+(1-x_C)c+\eta(1-x_A)a+\eta(1-x_D)d\bigr],\]
+where $a,b,c,d\ge0$ are bumps with disjoint supports, $\delta,\eta>0$, and $x_P=1$ if $P$ is in $X$, $x_P=0$ otherwise. Let $X,X'$ be two of the five regions. Each contains one of $A,B,C,D$ that the other does not contain. So $U_X-U_{X'}$ is positive at one part of the boundary and negative at another, and it vanishes at some $h$ inside $\mathbb H^2$. The two points over this $h$ differ at most in the other null direction. So they coincide or are causally related, and the two surfaces are related. Hence all five form one cluster $K$. It is the only one, and $v^K(p)=w(p)$. The vectors $w$ of $A,B,C,D,E,O$ are $11100$, $10010$, $01001$, $00111$, $11111$, $00000$, six different ones.\end{proof}
+A connected graph over $\mathbb H^2$ has two sides, so $\sg_\gamma$ is defined. Otherwise the hypotheses \HG\ and \HE\ are not used in the count, only the results of \cite{C1}; that paper is a preprint too. The last sentence of Proposition~\ref{attained} also needs that the configuration satisfies \HE. As the bulk is the vacuum, this is assumed here and not proved. Whether six is attained in $D\ge5$ depends in the same way on the violations in \cite{C2}. In $D=3$, for simply connected bulks, there is no violation \cite{CD}, so six kinds are necessary and not sufficient.
+
+\section{The cyclic five-party inequality}\label{cyclic}
+Let $A_0,\dots,A_4$ be the parties, indices modulo $5$, and
+\begin{equation}\label{C5}X_j=A_jA_{j+1}A_{j+2},\qquad Y_k=A_{k+1}A_{k+2},\qquad Q=\sum_jS(X_j)-\sum_kS(Y_k)-S(A_0A_1A_2A_3A_4).\end{equation}
+$Q\ge0$ in static states \cite{BNOSSW}. The party $A_p$ has the vector with entries $1$ at $p-2,p-1,p$.
+
+\emph{The map.} For $w\in\{0,1\}^5$ let $b_k$ be the vector with entries $1$ exactly at $k-1$ and $k+1$, and
+\begin{equation}\label{f}f_k(w)=1\iff\bigl(w_k=w_{k+1}=1,\ w_{k+3}=0\bigr)\text{ or }w=b_k\quad(k=0,\dots,4),\qquad f_V(w)=1\iff w\ne0 .\end{equation}
+Here $f_V$ belongs to the last term of $Q$. In words, with $V$ for $f_V=1$ and $Y_k$ for $f_k=1$, up to rotations: a vector of weight $1$ has $\{V\}$; $11000$ has $\{Y_0,V\}$; $b_1=10100$ has $\{Y_1,V\}$; $11100$ has $\{Y_0,Y_1,V\}$; $11010$ has $\{V\}$; $11110$ has $\{Y_1,V\}$; $11111$ has $\{V\}$. From this list one reads off that two vectors that differ in one entry have values that differ in at most one element, and that the parties have the right values. So $f$ is a contraction map.
+
+\begin{lemma}\label{three} For all regions $P,R,T$ with SSA, MMI and purity
+\[S(P)+S(R)+S(T)\ \ge\ S\bigl((P\cap R)\sm T\bigr)+S\bigl((P\cap T)\sm R\bigr)+S\bigl((R\cap T)\sm P\bigr)+S(P\cup R\cup T).\]\end{lemma}
+\begin{proof} Let $a=(P\cap T)\sm R$, $c=(R\cap T)\sm P$, $x=P\cap R$; these are disjoint. MMI says $S(ac)+S(ax)+S(cx)\ge S(a)+S(c)+S(x)+S(acx)$. SSA for $P$ and $acx$ gives $S(P)+S(acx)\ge S(ax)+S(P\cup c)$, and SSA for $R$ and $P\cup c$ gives $S(R)+S(P\cup c)\ge S(cx)+S(P\cup R)$. The sum is $S(P)+S(R)+S(ac)\ge S(a)+S(c)+S(x)+S(P\cup R)$. By \eqref{diff} $S(T)+S(x)\ge S(T\sm x)+S(x\sm T)$, and SSA gives $S(T\sm x)+S(P\cup R)\ge S(ac)+S(P\cup R\cup T)$. Add the last three.\end{proof}
+\begin{proposition}\label{four} Assume \HG\ and \HE. Let $K$ be a cluster that contains no part of $M_i$, for some $i$. Then $Q_K\ge0$ for the map \eqref{f}.\end{proposition}
+\begin{proof} By rotation let $i=4$. Then $w_4$ is constant around $K$. For $j=0,\dots,3$ let $x_j=\{p:v^K_j(p)=1\}$; this is $X_j^K$ or its complement. If $K$ contains no part of $M_j$ either, $x_j$ is empty or everything. We write products for intersections. By \eqref{f} the regions $\{p:f_k(v^K(p))=1\}$ are the following, and $Q_K$ is $\sum_jS(x_j)$ minus the sum of their entropies.
+
+\emph{Case $w_4=0$.} Let $u=x_1\cup x_2$. The regions are
+\[x_0x_1\sm x_3,\qquad y:=x_1x_2\cup\bigl(x_0x_2\sm(x_1\cup x_3)\bigr),\qquad ux_3\sm x_0,\qquad x_0x_3\sm u,\qquad x_0\cup x_1\cup x_2\cup x_3\]
+for $k=0,1,2,4$ and $V$, and the empty set for $k=3$. Let $z=x_0u\sm x_3$ and $t=x_1\cup z$. Then $x_1\cap z=x_0x_1\sm x_3$, $t\cap x_2=y$ and $t\cup x_2=u$, and
+\begin{align}
+S(x_1)+S(z)&\ge S(x_0x_1\sm x_3)+S(t),&&\text{SSA},\notag\\
+S(t)+S(x_2)&\ge S(y)+S(u),&&\text{SSA},\label{caseA}\\
+S(x_0)+S(u)+S(x_3)&\ge S(z)+S(x_0x_3\sm u)+S(ux_3\sm x_0)+S(x_0\cup u\cup x_3),&&\text{Lemma~\ref{three}}.\notag
+\end{align}
+In the sum $S(z)$, $S(t)$ and $S(u)$ cancel, and $Q_K\ge0$ is left.
+
+\emph{Case $w_4=1$.} Let $v=x_2\sm x_0$ and $t=x_3\cup v$. The regions are $x_1\sm t$, $x_3\cap v$, $t\sm x_1$, $x_0\sm x_2$ for $k=0,2,3,4$, the empty set for $k=1$ and everything for $V$. Three times SSA, twice in the form \eqref{diff}, give
+\begin{equation}\label{caseB}\begin{split}S(x_0)+S(x_2)&\ge S(x_0\sm x_2)+S(v),\\S(x_3)+S(v)&\ge S(x_3\cap v)+S(t),\\S(x_1)+S(t)&\ge S(x_1\sm t)+S(t\sm x_1).\end{split}\end{equation}
+The sum is $Q_K\ge0$.\end{proof}
+The set $z$ in \eqref{caseA} is used in the first line before the third line provides it. Without this step the case $w_4=0$ does not seem to follow by applying SSA and MMI to the given sets one after the other.
+\begin{theorem}[cyclic inequality]\label{C} Assume \HG\ and \HE. Then the cyclic five-party $Q$ satisfies $Q\ge\sum_KQ_K$, where the sum is over the clusters $K$ that contain parts of all five surfaces $M_0,\dots,M_4$ and have at least six kinds of regions around them. If there is no such cluster, then $Q\ge0$.\end{theorem}
+\begin{proof} Theorem~\ref{L}, with Proposition~\ref{four} for the clusters that miss one of the surfaces.\end{proof}
+Neither the size of the regions nor the displacement in time has to be small, and the dimension is arbitrary.
+\begin{corollary}[one pair of parties]\label{pair} Assume \HG\ and \HE, let $Q$ be the cyclic combination \eqref{C5}, and let $P,R$ be two of the six parties $A_0,\dots,A_4,O$. Suppose that no component of a surface $M_j$ that belongs to a region $X_j$ containing exactly one of $P,R$ is related to a component of a surface $M_i$ for which this is not so. Then $Q\ge0$.\end{corollary}
+\begin{proof} Then no cluster contains surfaces of both types. The number of regions $X_j$ that contain exactly one of $P,R$ is $3$ if one of them is $O$, $2$ for two neighbours, and $4$ for $A_p,A_{p+2}$. So both types have at most four members.\end{proof}
+This is a difference to $\QE$: there all five regions on the larger side contain $E$ and not $O$. For thin lenses at an edge between two large regions $P$ and $R$, the surfaces of the second type stay close to the lenses. If they are unrelated to the surfaces along the edge, the corollary applies at every displacement of the lenses. For small displacement the cyclic inequality for lenses is \cite[Theorem 4]{C2}.
+\begin{corollary}[near saturated static configurations]\label{static} Consider a static configuration in which all $M_j$ are minimal surfaces in one slice, any two of their components are disjoint or equal, and $Q\to0$ when the cutoff is removed. Then no component belongs to all five $M_j$. So $Q\ge0$ for every other configuration that satisfies \HG\ and \HE\ and in which each cluster consists only of parts of surfaces $M_j$, $j\in J$, where $J$ is the set of indices of one component of the static configuration.\end{corollary}
+\begin{proof} Let $w,w'$ be the vectors on the two sides of a component $\gamma$. Cutting and gluing with $f$ on the slice \cite[Theorem 8]{BNOSSW} gives surfaces for the smaller side with $Q\ge\sum_\gamma\ar(\gamma)\,(|w-w'|-|f(w)-f(w')|)$, where $|\cdot|$ counts the entries that differ. So $|f(w)-f(w')|=|w-w'|$ for every $\gamma$. By the list after \eqref{f}, $f(w)$ has at most three elements, and it contains $V$ if $w\ne0$. So $|f(w)-f(w')|\le4$, and $\gamma$ belongs to at most four $M_j$. The rest is Theorem~\ref{C}.\end{proof}
+That all static inequalities survive small perturbations of a configuration with time symmetry is due to Mishra and Senthilkumar \cite[Theorems A and L]{MS}, under regularity hypotheses. The corollary does not ask that the perturbation is small. It asks that surfaces that were apart do not come into causal contact. We do not claim that this is automatic for small perturbations: where the edges of two disjoint surfaces separate at infinity, their distance goes to zero.
+
+\section{For other inequalities a count of surfaces is not enough}\label{half}
+By Proposition~\ref{four} a cluster with parts of at most four surfaces is harmless for the cyclic inequality. It would be wrong to expect a rule of this kind, with SSA and MMI as the only tools, for every inequality. Let $x,y,z$ be the three half cubes of $\{0,1\}^3$, the sets of points with first, second, third coordinate $1$, and let the eight points be regions $R_v$ with one of them as purifier. Then
+\begin{equation}\label{cube}S(x)+S(y)+S(z)\ \ge\ S(P)+S(P'),\qquad P=\{100,000,010,011\},\quad P'=\{010,110,100,101\},\end{equation}
+holds for minimum cuts: each of the $12$ edges of the cube joins two points that are separated by exactly one of $P,P'$, so the pair of indicator functions of $P$ and $P'$ is a contraction map. (As it stands, $f$ is $0$ at $001$ and $111$; take one of these as purifier.) But \eqref{cube} does not follow from SSA and MMI. Let $S(I)=\min(|I|,8-|I|)$ for a set $I$ of the eight points, except $S=2$ for $x,y,z$ and their complements. Subadditivity and MMI hold: MMI has to be checked for the divisions of the eight points into four sets. For sizes $5,1,1,1$ both sides are $6$; for $4,2,1,1$ the left side is $8$ and the right side at most $8$. For $3,3,1,1$ it reads $2+S(I)+S(J)\ge8$, where $I,J$ have four points and one common point; two half cubes, or a half cube and a complement of one, have $0$, $2$ or $4$ common points, so not both of $S(I),S(J)$ are $2$. For $3,2,2,1$ it reads $6+S(I)\ge8$. For $2,2,2,2$ the three unions on the left would all have entropy $2$ only if, up to complements, one of the half cubes were the symmetric difference of the other two, which it is not; so their sum is at least $8$. Subadditivity is checked in the same way, and SSA follows. The left side of \eqref{cube} is $6$ and the right side is $8$.
+
+So for this inequality a cluster with three surfaces and eight kinds of regions is not covered by our argument. We do not know whether HRT entropies violate \eqref{cube}.
+
+\section{Two identities}\label{id}
+Let $I(P{:}R|T)=S(PT)+S(RT)-S(T)-S(PRT)$ and $-I_3(P{:}R{:}T)=I(P{:}R|T)-I(P{:}R)$; SSA and MMI say that these are non-negative. For the cyclic $Q$ in \eqref{C5} and all entropies with $S(X)=S(\B\sm X)$
+\begin{align}
+Q&=I(A_0{:}A_3|A_1A_2)+I(A_4{:}A_0A_1|A_2A_3)+I(A_1{:}A_3|A_4A_0)-I(A_0A_1{:}A_3A_4),\label{id1}\\
+Q&=-I_3(A_0{:}A_4{:}O)+I(A_0{:}A_3|A_4O)+I(A_4{:}A_1|A_0O)-I(A_0{:}A_3|A_4)-I(A_4{:}A_1|A_0).\label{id2}
+\end{align}
+Both are checked by writing out the terms. With SSA, MMI and the rotations of the indices, \eqref{id1} gives $Q\ge-I(A_{k+1}A_{k+2}{:}A_{k+3}A_{k+4})$ for each $k$. So a violation needs five positive mutual informations, one for each $k$. From \eqref{id2} one gets $Q\ge-I_3(A_0{:}A_4{:}O)-I(A_0{:}A_3|A_4)-I(A_4{:}A_1|A_0)$. So $Q>0$ if $A_1$ and $A_3$ are so small that $I(A_0{:}A_3|A_4)+I(A_4{:}A_1|A_0)<-I_3(A_0{:}A_4{:}O)$. Similar bounds are in \cite[Section 12]{C2}, among them $Q\ge-I(A_i{:}A_{i+2}|A_{i+1})$ for each $i$ and one with the purifier in the place of a pair. If regions touch, the terms on the right can be infinite, and the bounds are then empty.
+
+\section{What is not shown}\label{not}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{The cyclic five-party inequality is not proved.} What is left is exactly one case: a cluster with parts of all five surfaces and at least six kinds of regions around it. An example is a disc cut into five wedges, with connected surfaces $M_j$. On $\B$ all four combinations of $w_j$ and $w_{j+1}$ occur, and by Lemma~\ref{tree} this is impossible for connected surfaces in two different clusters. So there is one cluster $K$, with six kinds of regions, $Q_K=Q$, and Theorem~\ref{C} says nothing. For equal wedges and for slices of small slope see \cite{C2,C3}. SSA and MMI alone cannot settle this case, because the inequality does not follow from them \cite{BNOSSW}.
+\item We do not say that six kinds of regions make a violation likely. For the cyclic inequality we know no violation.
+\item Clusters are defined by the HRT surfaces themselves. To use the theorems one has to know which surfaces are in causal contact.
+\item The hypotheses \HG\ and \HE\ are assumed. Components that do not separate the slices, and situations in which SSA or MMI fail for the areas with a cutoff, are not covered.
+\item All statements are at leading order in Newton's constant. For entropies with bulk quantum corrections MMI is not a general law, and the proof does not apply.
+\item The statements are limited to inequalities with a contraction map, and the local inequalities depend on the map.
+\end{itemize}
+
+\section{The search for earlier work}\label{search}
+On 25 December 2026 we read the titles of the papers that cite \cite{BNOSSW,HRR1,HRR2,CD,RW,BK}, \cite{GGHH1,GGHH2} (INSPIRE), and of those that cite \cite{W} and have ``inequality'', ``cone'', ``monogamy'' or ``covariant'' in the title; the titles of hep-th on arXiv from 22 to 24 December 2026; titles of 2026 in DataCite, which contains Zenodo, on holographic entropies, HRT surfaces and entropy inequalities; and the names of public GitHub repositories on this subject. We opened \cite{HRR1,HRR2,HR,BNOSSW,W,BK,GH}. We found no decomposition of an inequality by causal contact of the surfaces, and no count of regions that a violation needs. Not searched: the search pages of Zenodo, HAL, Hexagon, OSF and viXra, ResearchGate, MathOverflow, Semantic Scholar and OpenAlex. The DataCite lists were seen only in part; of the longest one, with 613 titles, we saw 200. Of the papers that cite \cite{BNOSSW} we read the titles since 2019. Theses were seen by title only, among them that of G.~Grimaldi (Brandeis University, 2026, doi:10.48617/etd.1605), which is on the same question. The statements are elementary, so they may be known.
+
+\section{Checks, and how this was made}\label{checks}
+The program \texttt{check\_tables.py} in the repository \url{https://github.com/arhancanli/quantavane-entropy-inequality-clusters} works with integers only. It checks that \eqref{f} is a contraction map with the right values; that \eqref{caseA} and \eqref{caseB} hold as identities of sets on all $16$ combinations of $x_0,\dots,x_3$, for every missing index; Lemma~\ref{three} as a sum of one MMI and four SSA; the example of Section~\ref{half}; the identities \eqref{id1} and \eqref{id2}; and the vectors in Proposition~\ref{attained}. It also contains certificates for the other $31$ maps that arise from \eqref{f} if some of the $b_k$ are given to $f_{k-1}$ instead of $f_k$. The proofs above do not rest on the program, and the geometric part (Section~\ref{clusters}) is not covered by it. Nothing has been formalized in a proof assistant.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. The paper has not been peer reviewed, and nobody outside the project has checked it.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{BF} N.~Bao, C.~Ferko, Beyond strong subadditivity: holographic entropy inequalities along renormalization group flows, arXiv:2608.25287.
+\bibitem{BFN} N.~Bao, K.~Furuya, J.~Naskar, On the completeness of contraction map proof method for holographic entropy inequalities, arXiv:2506.18086.
+\bibitem{BM} N.~Bao, M.~Mezei, On the entropy cone for large regions at late times, arXiv:1811.00019.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{BK} R.~Bousso, S.~Kaya, Geometric quantum states beyond the AdS/CFT correspondence, Phys.\ Rev.\ D 110 (2024) 066017, arXiv:2404.11644.
+\bibitem{C1} A.~Canli, Holographic entropies of regions near a null plane violate a static entropy inequality, preprint, version 1.2 (2026), \url{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.
+\bibitem{C2} A.~Canli, Which static entropy inequalities fail for holographic entropies near a null plane?, preprint, version 1.3 (2026), \url{https://github.com/arhancanli/quantavane-hrt-inequality-map}.
+\bibitem{C3} A.~Canli, Cyclic holographic entropy inequalities in time-dependent states with the symmetry of a regular polygon, preprint, version 1.1 (2026), \url{https://github.com/arhancanli/quantavane-hrt-polygon-symmetry}.
+\bibitem{CD} B.~Czech, X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, arXiv:1905.03787.
+\bibitem{GGHH1} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Testing holographic entropy inequalities in 2+1 dimensions, JHEP 01 (2025) 065, arXiv:2407.07165.
+\bibitem{GGHH2} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Minimax surfaces and the holographic entropy cone, JHEP 05 (2025) 104, arXiv:2502.09894.
+\bibitem{GH} G.~Grimaldi, M.~Headrick, Holographic entropy inequalities \& typical states, arXiv:2610.33905.
+\bibitem{HHM} P.~Hayden, M.~Headrick, A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, arXiv:1107.2940.
+\bibitem{HT} M.~Headrick, T.~Takayanagi, A holographic proof of the strong subadditivity of entanglement entropy, Phys.\ Rev.\ D 76 (2007) 106013, arXiv:0704.3719.
+\bibitem{HRR1} V.~E.~Hubeny, M.~Rangamani, M.~Rota, Holographic entropy relations, Fortsch.\ Phys.\ 66 (2018) 1800067, arXiv:1808.07871.
+\bibitem{HRR2} V.~E.~Hubeny, M.~Rangamani, M.~Rota, The holographic entropy arrangement, Fortsch.\ Phys.\ 67 (2019) 1900011, arXiv:1812.08133.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani, T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, arXiv:0705.0016.
+\bibitem{HR} V.~E.~Hubeny, M.~Rota, On the construction of graph models realizing given entropy vectors, JHEP 05 (2026) 051, arXiv:2512.18702.
+\bibitem{MWW} D.~Marolf, A.~C.~Wall, Z.~Wang, Restricted maximin surfaces and HRT in generic black hole spacetimes, JHEP 05 (2019) 127, arXiv:1901.03879.
+\bibitem{MS} A.~Mishra, A.~Senthilkumar, Covariant holographic entropy inequalities for vacuum rotating wormholes in 2+1 dimensions, draft and notes in the public repository \url{https://github.com/anshM123/MAJOR} (15 November to 2 December 2026).
+\bibitem{RW} M.~Rota, S.~J.~Weinberg, New constraints for holographic entropy from maximin: a no-go theorem, Phys.\ Rev.\ D 97 (2018) 086013, arXiv:1712.10004.
+\bibitem{RT} S.~Ryu, T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, arXiv:hep-th/0603001.
+\bibitem{W} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, arXiv:1211.3494.
+\end{thebibliography}}
+\end{document}

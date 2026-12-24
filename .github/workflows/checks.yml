@@ -1,0 +1,25 @@
+name: Checks
+# The step fails unless the program ends with the line "RESULT ALL CHECKS PASSED".
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+    working-directory: programs
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contraction map, certificates, examples and identities (integers only)
+        run: ./run_and_check.sh python3 check_tables.py
