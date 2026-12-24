@@ -3,7 +3,7 @@
 **Arhan Canli** (Quantavane). Preprint, version 1.0, 25 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 ## The question
-In a static holographic state the entropy of a boundary region is the area of a minimal surface. These entropies obey strong subadditivity, monogamy of mutual information and many further linear inequalities. In a time-dependent configuration the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Strong subadditivity and monogamy still hold there, but some of the further inequalities fail in four and more bulk dimensions (two earlier preprints: [the first violation](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation), [further ones](https://github.com/arhancanli/quantavane-hrt-inequality-map)). Where can such a failure sit?
+In a static holographic state the entropy of a boundary region is the area of a minimal surface. These entropies obey strong subadditivity, monogamy of mutual information and many further linear inequalities. In a time-dependent configuration the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Strong subadditivity and monogamy still hold there, but some of the further inequalities fail in four and more bulk dimensions (two earlier preprints: [a violation](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation), [further ones](https://github.com/arhancanli/quantavane-hrt-inequality-map)). Where can such a failure sit?
 
 ## Result
 Take the extremal surfaces on the larger side of an inequality. Put two of their connected components into the same **cluster** if they meet or if a causal curve in the bulk joins them, directly or through a chain of other components. A cluster divides the boundary into *kinds of regions*; the purifier is counted.
@@ -35,7 +35,7 @@ Two extremal surfaces without causal contact lie on one common slice and do not 
 Related repositories: [a static inequality that fails near a null plane](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation), [which inequalities fail in this way](https://github.com/arhancanli/quantavane-hrt-inequality-map), [the cyclic inequality with the symmetry of a polygon](https://github.com/arhancanli/quantavane-hrt-polygon-symmetry).
 
 ## Program
-`programs/check_tables.py` checks the finite part in integers: the contraction map, the certificates for clusters that miss one of the five surfaces, the example in the warning, two identities, and the six vectors of the first violation. It has controls that must be rejected. The output of a run is in `programs/output/check_tables.txt`. The geometric part of the proof is not covered by it.
+`programs/check_tables.py` checks the finite part in integers: the contraction map, the certificates for clusters that miss one of the five surfaces, the example in the warning, two identities, and the six vectors of the known violation. It has controls that must be rejected. The output of a run is in `programs/output/check_tables.txt`. The geometric part of the proof is not covered by it.
 
     cd programs && ./run_and_check.sh python3 check_tables.py
 

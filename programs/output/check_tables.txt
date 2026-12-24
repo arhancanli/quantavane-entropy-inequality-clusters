@@ -1,0 +1,14 @@
+ok      map f: contraction with the right values  32 of 32 choices
+ok      control: without the valley cells f is not a contraction
+ok      clusters with at most four surfaces: every certificate ends with the smaller side  320 cases (5 missing indices, 2 constants, 32 maps), all 16 cells
+ok      control: the certificate of one choice is rejected for another choice
+ok      three-set form = MMI + 4 instances of SSA, as an identity
+ok      half cubes: contraction map
+ok      half cubes: the function S obeys SA and MMI  least slack of MMI 0
+ok      half cubes: S violates the inequality  6 < 8
+ok      first identity
+ok      second identity
+ok      known violation: contraction map with the right values
+ok      known violation: six different vectors
+ok      known violation: the five regions cross pairwise
+RESULT ALL CHECKS PASSED
