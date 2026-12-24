@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Exact checks (integers only, standard library) for the paper "A violated holographic entropy inequality needs six
-kinds of regions around one causally connected group of surfaces".
+"""Exact checks (integers only, standard library) for the paper "Every violation of a holographic entropy inequality needs
+six kinds of regions around one causally connected group of surfaces".
 
  1. All 32 maps f for the cyclic five-party inequality are contractions with the right values.
  2. Every cluster with parts of at most four of the five surfaces: the inequality is a sum of the listed instances of
@@ -9,6 +9,7 @@ kinds of regions around one causally connected group of surfaces".
  4. The example with three half cubes (Section 6): contraction map, and a function with SA and MMI that violates it.
  5. The two identities of Section 7.
  6. The inequality of the known violation (Section 4): contraction map, six different vectors, pairwise crossing regions.
+ 7. A contraction map with real values (Section 2) and its splitting at the levels into a map with values 0 and 1.
 
 Sets are bit masks over cells. A certificate is a list of moves; the program replays the moves on a list of sets with
 multiplicities and compares the end with the smaller side. Nothing is searched. Controls: wrong certificates and a
@@ -256,6 +257,39 @@ report("known violation: six different vectors", len(set(vec)) == 6)
 cross = all(big[a] & big[b] and big[a] & ~big[b] and big[b] & ~big[a] and (big[a] | big[b]) != 63
             for a in range(5) for b in range(a))
 report("known violation: the five regions cross pairwise", cross)
+
+# ---------------------------------------------------------------- a contraction map with real values, and its splitting
+# S(1) + S(2) + S(3) + S(123) >= S(12) + S(13), map of Table 1 in arXiv:2612.19239. A word has one digit for each term on the
+# larger side, in this order. All values are doubled, so that they are integers: 1 stands for 1/2, 2 for 1.
+WORDS = ["".join(t) for t in itertools.product("01", repeat=4)]
+TABLE = {"0001": (1, 1), "0011": (0, 2), "0101": (2, 0), "1000": (0, 2), "1001": (2, 2), "1011": (0, 2), "1101": (2, 0)}
+real = {w: TABLE.get(w, (0, 0)) for w in WORDS}
+party = {"1001": (1, 1), "0101": (1, 0), "0011": (0, 1), "0000": (0, 0)}          # regions 1, 2, 3 and the purifier
+
+
+def dist(a, b):
+    return sum(abs(p - q) for p, q in zip(a, b))
+
+
+def hamming(v, w):
+    return sum(p != q for p, q in zip(v, w))
+
+
+def contracts(m, weight):
+    """Every term of m has the coefficient weight/2; the larger side has coefficients 1."""
+    return all(weight * dist(m[v], m[w]) <= 2 * hamming(v, w) for v in WORDS for w in WORDS)
+
+
+level = lambda i: {w: tuple(int(v >= i) for v in real[w]) for w in WORDS}         # 1 where the value is at least i/2
+split = {w: level(1)[w] + level(2)[w] for w in WORDS}                             # each term as two halves
+report("real contraction map: contraction with the right values", contracts(real, 1)
+       and all(real[w] == tuple(2 * v for v in y) for w, y in party.items()))
+report("its splitting at the levels 1/2 and 1: the same distances, values 0 and 1, right values",
+       contracts(split, 1) and all(dist(split[v], split[w]) == dist(real[v], real[w]) for v in WORDS for w in WORDS)
+       and all(split[w] == y + y for w, y in party.items()))
+report("control: one level alone is not a contraction map", not contracts(level(1), 2) and not contracts(level(2), 2))
+report("control: without the splitting no value 0 or 1 is possible at 0001", all(hamming("0001", w) == 1 for w in party)
+       and all(max(dist(v, y) for y in party.values()) > 1 for v in itertools.product((0, 1), repeat=2)))
 
 print("RESULT ALL CHECKS PASSED" if OK else "RESULT NOT ALL CHECKS PASSED")
 sys.exit(0 if OK else 1)
