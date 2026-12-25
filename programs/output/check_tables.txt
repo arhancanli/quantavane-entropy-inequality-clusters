@@ -11,4 +11,8 @@ ok      second identity
 ok      known violation: contraction map with the right values
 ok      known violation: six different vectors
 ok      known violation: the five regions cross pairwise
+ok      real contraction map: contraction with the right values
+ok      its splitting at the levels 1/2 and 1: the same distances, values 0 and 1, right values
+ok      control: one level alone is not a contraction map
+ok      control: without the splitting no value 0 or 1 is possible at 0001
 RESULT ALL CHECKS PASSED
