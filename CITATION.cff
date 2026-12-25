@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these results or the program, please cite them as below."
-title: "A violated holographic entropy inequality needs six kinds of regions around one causally connected group of surfaces"
+title: "Where holographic entropy inequalities can fail: six kinds of regions around one causally connected group of surfaces"
 authors:
   - family-names: Canli
     given-names: Arhan
@@ -14,7 +14,7 @@ license:
 repository-code: "https://github.com/arhancanli/quantavane-entropy-inequality-clusters"
 preferred-citation:
   type: article
-  title: "A violated holographic entropy inequality needs six kinds of regions around one causally connected group of surfaces"
+  title: "Where holographic entropy inequalities can fail: six kinds of regions around one causally connected group of surfaces"
   authors:
     - family-names: Canli
       given-names: Arhan
